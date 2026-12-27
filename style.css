@@ -45,11 +45,11 @@ a:hover { color: var(--plum); text-decoration: underline; text-decoration-thickn
   color: var(--plum);
   margin-left: .15em;
 }
-main {
+.profile {
   display: grid;
   grid-template-columns: 43% 57%;
   align-items: center;
-  padding-block: clamp(3.5rem, 9vh, 7rem);
+  padding-block: clamp(2.5rem, 5vh, 5rem);
 }
 h1 {
   margin: 0 0 .22em -.035em;
@@ -103,6 +103,25 @@ img {
               linear-gradient(transparent, black 3%, black 97%, transparent);
   mask-composite: intersect;
 }
+.details {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 9%;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.75;
+}
+h2 {
+  margin: 0 0 .8rem;
+  font: 400 clamp(1.65rem, 2.35vw, 2rem)/1.2 var(--serif);
+  letter-spacing: -.018em;
+  color: var(--plum);
+}
+.details p, .details ul { margin: 0 }
+.details a { text-decoration: underline var(--line) 1px }
+.details a:hover { text-decoration-color: var(--plum) }
+.details ul { padding-left: 1.15rem }
+.details li::marker { color: var(--plum) }
 footer {
   border-top: 1px solid var(--line);
   padding: 1.35rem 0 clamp(1.55rem, 4vh, 3.4rem);
@@ -111,12 +130,13 @@ footer {
 small { color: var(--muted); font-size: inherit }
 @media (max-width: 55rem) {
   body { width: min(88%, 38rem) }
-  main {
+  .profile {
     grid-template-columns: 100%;
     align-content: center;
     gap: 2.25rem;
     padding-block: 3.25rem 2rem;
   }
+  .details { grid-template-columns: 100%; gap: 1.75rem }
   h1 { font-size: clamp(3.4rem, 15.5vw, 5.5rem) }
   address { font-size: .94rem; margin-top: 1.35rem }
   img { max-width: 32rem; justify-self: center }
